@@ -1,0 +1,610 @@
+<!-- SAVE AS: index.html -->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Don Axel Portfolio</title>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family:'Poppins', sans-serif;
+            background:#f4f7fb;
+            color:#333;
+            line-height:1.6;
+        }
+
+        /* NAVBAR */
+
+        nav{
+            width:100%;
+            background:#0f172a;
+            padding:15px 8%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:sticky;
+            top:0;
+            z-index:1000;
+        }
+
+        nav h1{
+            color:white;
+            font-size:24px;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:25px;
+        }
+
+        nav ul li a{
+            color:white;
+            text-decoration:none;
+            font-weight:500;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#38bdf8;
+        }
+
+        /* HERO */
+
+        .hero{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:50px 8%;
+    background:linear-gradient(to right,#dbeafe,#eff6ff);
+    color:#0f172a;
+    flex-wrap:wrap;
+    gap:40px;
+    transition:0.3s;
+}
+
+        .hero-text{
+            flex:1;
+            min-width:280px;
+        }
+
+        .hero-text h2{
+            font-size:20px;
+            color:#38bdf8;
+        }
+
+        .hero-text h1{
+            font-size:55px;
+            margin:10px 0;
+        }
+
+        .hero-text p{
+            max-width:500px;
+            margin-bottom:20px;
+        }
+
+        .btn{
+            display:inline-block;
+            padding:12px 25px;
+            background:#38bdf8;
+            color:#0f172a;
+            text-decoration:none;
+            border-radius:8px;
+            font-weight:600;
+            transition:0.3s;
+        }
+
+        .btn:hover{
+            background:white;
+        }
+
+        .hero-image{
+            flex:1;
+            text-align:center;
+            min-width:280px;
+        }
+
+        .hero-image img{
+            width:300px;
+            height:300px;
+            border-radius:50%;
+            object-fit:cover;
+            border:5px solid #38bdf8;
+        }
+
+        /* SECTIONS */
+
+        section{
+            padding:80px 8%;
+        }
+
+        .section-title{
+            text-align:center;
+            font-size:35px;
+            margin-bottom:50px;
+            color:#0f172a;
+        }
+
+        /* ABOUT */
+
+        .section-title{
+    text-align:center;
+    font-size:35px;
+    margin-bottom:50px;
+    color:inherit;
+    transition:0.3s;
+}.about-content{
+    text-align:center;
+    max-width:800px;
+    margin:auto;
+}
+
+        /* SKILLS */
+
+        .skills-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+            gap:20px;
+        }
+
+        .skill-box{
+            background:white;
+            padding:25px;
+            border-radius:15px;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .skill-box:hover{
+            transform:translateY(-5px);
+        }
+
+        .skill-box i{
+            font-size:40px;
+            color:#38bdf8;
+            margin-bottom:15px;
+        }
+
+        /* PROJECTS */
+
+        .projects-container{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:25px;
+        }
+
+        .project-card{
+            background:white;
+            border-radius:15px;
+            overflow:hidden;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+            transition:0.3s;
+        }
+
+        .project-card:hover{
+            transform:translateY(-5px);
+        }
+
+        .project-card img{
+            width:100%;
+            height:200px;
+            object-fit:cover;
+        }
+
+        .project-info{
+            padding:20px;
+        }
+
+        .project-info h3{
+            margin-bottom:10px;
+        }
+
+        /* EDUCATION */
+
+        .education-box{
+            background:white;
+            padding:30px;
+            border-radius:15px;
+            max-width:700px;
+            margin:auto;
+            text-align:center;
+            box-shadow:0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* CONTACT */
+
+        .contact-container{
+            text-align:center;
+        }
+
+        .contact-container p{
+            margin:15px 0;
+            font-size:18px;
+        }
+
+        .contact-container i{
+            color:#38bdf8;
+            margin-right:10px;
+        }
+
+        /* THEME BUTTON */
+.theme-btn{
+    background:#38bdf8;
+    border:none;
+    padding:10px 12px;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:18px;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#0f172a;
+    color:#f4f7fb;
+}
+
+/* DARK MODE BOXES */
+body.dark .skill-box,
+body.dark .project-card,
+body.dark .education-box{
+    background:#1e293b;
+    color:white;
+}
+
+/* NAV DARK */
+body.dark nav{
+    background:#020617;
+}
+
+
+        /* FOOTER */
+
+        footer{
+            background:#0f172a;
+            color:white;
+            text-align:center;
+            padding:20px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px){
+
+            nav{
+                flex-direction:column;
+                gap:15px;
+            }
+
+            nav ul{
+                flex-wrap:wrap;
+                justify-content:center;
+            }
+
+            .hero-text h1{
+                font-size:40px;
+            }
+
+            .hero{
+                text-align:center;
+            }
+        }
+        body.dark .section-title{
+    color:#f4f7fb;
+}
+body.dark .hero-text h1,
+body.dark .hero-text h2,
+body.dark .hero-text p{
+    color:#f4f7fb;
+}
+body.dark .hero-image img{
+    border:5px solid #60a5fa;
+}
+body.dark .hero{
+    background:linear-gradient(to right,#020617,#0f172a);
+    color:#f4f7fb;
+}
+body.dark .hero-text h1,
+body.dark .hero-text h2,
+body.dark .hero-text p{
+    color:#f4f7fb;
+}
+.hero{
+    transition:1.5s ease-in-out;
+}
+
+    </style>
+</head>
+<body>
+
+    <script>
+function toggleTheme(){
+    document.body.classList.toggle("dark");
+
+    if(document.body.classList.contains("dark")){
+        localStorage.setItem("theme","dark");
+    } else {
+        localStorage.setItem("theme","light");
+    }
+}
+
+window.onload = function(){
+    if(localStorage.getItem("theme") === "dark"){
+        document.body.classList.add("dark");
+    }
+}
+</script>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <h1>My Portfolio</h1>
+
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <button class="theme-btn" onclick="toggleTheme()">
+    <i class="fa-solid fa-moon"></i>
+</button>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+
+    <section class="hero">
+
+        <div class="hero-text">
+            <h2>Hello, I'm</h2>
+            <h1>Don Axel Concepcion</h1>
+
+            <p>
+                A Bachelor of Science in Information Technology student
+                passionate about web development, app development, programming, and system design.
+            </p>
+
+            <a href="#contact" class="btn">Contact Me</a>
+        </div>
+
+        <div class="hero-image">
+            <img src="profile.jpg" alt="Profile Picture">
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+
+    <section id="about">
+
+        <h2 class="section-title">About Me</h2>
+
+        <div class="about-content">
+
+            <p>
+                I am an Information Technology student eager to master creating websites, mobile applications, and learning networking technologies.
+                I continuously improve my skills through projects and academic activities. I aim to grow my skills in both development and system design to prepare for a future career in the IT industry.
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+        <h2 class="section-title">My Skills</h2>
+
+        <div class="skills-container">
+
+            <div class="skill-box">
+                <i class="fa-brands fa-html5"></i>
+                <h3>HTML</h3>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-brands fa-css3-alt"></i>
+                <h3>CSS</h3>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-brands fa-java"></i>
+                <h3>Java</h3>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-brands fa-python"></i>
+                <h3>Python</h3>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-brands fa-android"></i>
+                <h3>Mobile Application</h3>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-solid fa-object-group"></i>
+                <h3>UI/UX Basics</h3>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-solid fa-shield-halved"></i>
+                <h3>Cybersecurity</h3>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-solid fa-pen-ruler"></i>
+                <h3>Canva Design</h3>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-solid fa-network-wired"></i>
+                <h3>Networking</h3>
+            </div>
+
+            <div class="skill-box">
+                <i class="fa-solid fa-lightbulb"></i>
+                <h3>Problem Solving</h3>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+        <h2 class="section-title">Projects</h2>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+
+                <img src="https://images.unsplash.com/photo-1666875753105-c63a6f3bdc86?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Z3JhcGhzJTIwYW5kJTIwY2hhcnRzfGVufDB8fDB8fHww" alt="Burger Website">
+
+                <div class="project-info">
+                    <h3>Benta Buddy Application</h3>
+
+                    <p>
+                        School Group Project: A POS and inventory system that helps sari-sari stores and small shops
+                        track sales, monitor stock, and manage products efficiently.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="project-card">
+
+                <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=870&auto=format&fit=crop" alt="Java Project">
+
+                <div class="project-info">
+                    <h3>Java Budget Calculator</h3>
+
+                    <p>
+                        School Project: A simple Java application created
+                        for budget and expense management.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="project-card">
+
+                <img src="https://images.unsplash.com/photo-1492496913980-501348b61469?w=800&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8N3x8YWdyaWN1bHR1cmV8ZW58MHx8MHx8fDA%3D" alt="Java Project">
+
+                <div class="project-info">
+                    <h3>Department of Agriculture System</h3>
+
+                    <p>
+                        School Project: A web based system designed to help the Department of Agriculture
+                        manage farmers, crops, and agricultural support programs in an organized way.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="project-card">
+
+                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?q=80&w=1170&auto=format&fit=crop" alt="Networking">
+
+                <div class="project-info">
+                    <h3>Huawei eNSP Network Simulation</h3>
+
+                    <p>
+                        School Project: A networking simulation project involving
+                        routing protocols and network design.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- EDUCATION -->
+
+    <section id="education">
+
+        <h2 class="section-title">Education</h2>
+
+        <div class="education-box">
+
+            <h3>Bachelor of Science in Information Technology</h3>
+
+            <p>
+                Currently studying Information Technology with focus on:
+            </p>
+
+            <br>
+
+            <p>
+                Web Development • App Development • Programming • Networking
+                 Database Systems • Cybersecurity 
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+        <h2 class="section-title">Contact Information</h2>
+
+        <div class="contact-container">
+
+            <p>
+                <i class="fa-solid fa-envelope"></i>
+                donaxel123@gmail.com
+            </p>
+
+            <p>
+                <i class="fa-solid fa-phone"></i>
+                0948-396-2568
+            </p>
+
+            <p>
+                <i class="fa-solid fa-location-dot"></i>
+                Rizal, Calabarzon, Philippines
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>
+            © 2026 Don Axel Concepcion | Personal Portfolio
+        </p>
+
+    </footer>
+
+</body>
+</html>
